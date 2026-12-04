@@ -17,7 +17,7 @@ Agent::Agent(int depart) {
     nbPas = 0;
 }
 
-//Section Get() 
+// Section Get() 
 int Agent::getPosActuelle() const {
     return posActuelle;
 }
@@ -27,6 +27,7 @@ int Agent::getNbPas() const {
 }
 //
 
+// Déplacement de l'agent
 void Agent::deplacer(const Maze& maze) {
     if (posActuelle == -1) {
         cerr<<"L'agent ne peut pas se déplacer"<<endl;
