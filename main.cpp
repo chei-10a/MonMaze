@@ -3,6 +3,8 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <climits>      
+
 
 
 using namespace std;
@@ -28,8 +30,9 @@ int main() {
         //
 
         // Initialisation pour lancer les tests
+        int const limite = 40000;
         long long sommePas = 0;
-        int minNbPas = 10000;
+        int minNbPas = INT_MAX;
         int maxNbPas = 0;
         int nbEchec = 0;
 
@@ -38,7 +41,7 @@ int main() {
                 Agent agent(maze.getPosEntree());
 
                 // Déplacement de l'agent
-                while ((agent.getPosActuelle() != maze.getPosSortie()) && (agent.getNbPas() <= 40000)) {
+                while ((agent.getPosActuelle() != maze.getPosSortie()) && (agent.getNbPas() < limite)) {
                         agent.deplacer(maze);
                 }
                 if ((agent.getPosActuelle() == maze.getPosSortie())) {
@@ -65,12 +68,14 @@ int main() {
         int nbReussite = nbTest - nbEchec;
         cout<<"Nombre de Réussites :"<<nbReussite<<endl;
 
-        long double moyennePas = sommePas / 3 - nbEchec;
-        cout<<"Moyenne de Pas :"<<moyennePas<<endl;
-        cout<<"Nombre de pas maximum :"<<maxNbPas<<endl;
-        cout<<"Nombre de pas minimum :"<<minNbPas<<endl;
-        cout<<endl;
-
+        if (nbReussite > 0) { // on ne considère que les réussites
+                long double moyennePas = sommePas / nbReussite; 
+                cout<<"Moyenne de Pas :"<<moyennePas<<endl;
+                cout<<"Nombre de pas maximum :"<<maxNbPas<<endl;
+                cout<<"Nombre de pas minimum :"<<minNbPas<<endl;
+                cout<<endl;
+        }
+        
         cout<<"Nombre d'Échec :"<<nbEchec<<endl;
         //
 }
