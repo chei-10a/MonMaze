@@ -61,6 +61,7 @@ void Agent::deplacer(const Maze& maze) {
         if (maze.estMur(posSuivante) == false) {
             posActuelle = posSuivante;
         }
+        //cout<<"🛸"<<" ";
         nbPas++;
     }
 

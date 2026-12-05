@@ -75,19 +75,23 @@ void Maze::afficher_Tab() {
 
 		switch (Tableau_map1D[i]) { // on associe chaque valeur à un caratère pour l'affichage
 			case 0:
-				cout<<"·"<<" ";
-                                break;
+				cout<<"\033[48;5;16m"<<"\033[38;5;231m"<<"˖"<<" "<<"\033[0m";
+                break;
 
 			case 1:
-				cout<<"▓"<<" ";
-                                break;
+				if (i % 2 == 0) {
+					cout<<"\033[48;5;16m"<<"\033[38;5;229m"<<"★"<<" "<<"\033[0m";
+				} else {
+					cout<<"\033[48;5;16m"<<"\033[38;5;159m"<<"★"<<" "<<"\033[0m";
+				}
+				break;
 
 			case 2:
-				cout<<"▶"<<" ";
-                                break;
+				cout<<"\033[48;5;16m"<<"\033[38;5;216m"<<"𖥔"<<" "<<"\033[0m";
+                break;
 
 			case 3:
-				cout<<"★"<<" ";
+				cout<<"\033[48;5;16m"<<"\033[38;5;218m"<<"✺"<<" "<<"\033[0m"; //✩₊˚.⋆☾⋆⁺₊✧ .𖥔 ݁ ˖⃝␥⋆.𖥔 ݁ ˖ִ🛸༄˖°.⊹.⋆🪐༘ ˖˚␥಄
 				break;
 			}
 		if ((i + 1) % nbX == 0) { // on repart à la ligne au bout de la largeur de X
