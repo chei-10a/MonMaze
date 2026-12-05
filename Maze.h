@@ -29,7 +29,7 @@ class Maze {
 		bool estMur(int i) const;
 
 
-                void afficher_Tab();
+                void afficher_Tab(int posAgent = -1) const;
 
 };
 
