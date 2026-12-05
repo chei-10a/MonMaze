@@ -35,9 +35,8 @@ int main() {
                 return 1;
         }
         cout<<endl;
-        cout<<"Ceci est une démonstration et ne compte pas dans les tests (limite à 5000 pas)"<<endl;"<<endl;
+        cout<<"Ceci est une démonstration et ne compte pas dans les tests (limite à 5000 pas)"<<endl;
         //
-
 
 
         // Animation de l'agent et Info du maze
