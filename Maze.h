@@ -12,7 +12,7 @@ class Maze {
                 int nbX, nbY;
                 int posEntree;
                 int posSortie;
-                int Tableau_map1D[22*13];
+                int Tableau_map1D[22*13]; // dimension plus grande pour avoir de la place, dimension 1D du maze, déplacement avec indice
         public:
                 // Constructeur par défaut
                 Maze();
@@ -26,10 +26,9 @@ class Maze {
 		int getPosEntree() const;
 		int getPosSortie() const;
 
-		bool estMur(int i) const;
-
-
-                void afficher_Tab(int posAgent = -1) const;
+                // Méthode 
+		bool estMur(int i) const; // const permet de dire que la méthode ne modifie pas le maze
+                void afficher_Tab(int posAgent = -1) const; // (int posAgent = -1) sert à l'animation dans le terminal, position sentinelle (pas d'agent)
 
 };
 

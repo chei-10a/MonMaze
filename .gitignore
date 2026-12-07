@@ -1,2 +1,7 @@
 *.o
+*.odt
+*.pdf
 maze
+~$*
+~WRL*.tmp
+*.tmp

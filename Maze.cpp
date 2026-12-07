@@ -60,8 +60,8 @@ int Maze::getPosSortie() const {
 
 
 // Reconnaissance d'un mur
-bool Maze::estMur(int i) const {
-	if (i < 0 || i >= nbX*nbY || Tableau_map1D[i] == 1 ) {
+bool Maze::estMur(int i) const { // reconnaître si une case correspond à un mur, const permet de dire que la méthode ne modifie pas le maze
+	if (i < 0 || i >= nbX*nbY || Tableau_map1D[i] == 1 ) { // mur si valeur de i = 1
 		return true;
 	} else {
 		return false;
@@ -80,7 +80,7 @@ void Maze::afficher_Tab(int posAgent) const {
 			switch (Tableau_map1D[i]) { // on associe chaque valeur à un caratère pour l'affichage
 			//UNIVERS CHOISI: ✩₊˚.⋆☾⋆⁺₊✧ .𖥔 ݁ ˖⃝␥⋆.𖥔 ݁ ˖ִ🛸༄˖°.⊹.⋆🪐༘ ˖˚␥಄✺
 				case 0:
-					cout<<"\033[48;5;16m"<<"\033[38;5;231m"<<"˖"<<" "<<"\033[0m";
+					cout<<"\033[48;5;16m"<<"\033[38;5;231m"<<"˖"<<" "<<"\033[0m"; // mise en couleur dans le terminal "\033[0m" = RESET, 48; = COULEUR FOND, 38 = COULEUR CHARACTERE, XXXm = COULEUR 
 					break;
 
 				case 1:

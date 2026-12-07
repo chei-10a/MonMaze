@@ -7,13 +7,13 @@ using namespace std;
 
 // Constructeur par défaut
 Agent::Agent() {
-    posActuelle = -1;
+    posActuelle = -1; // initialisation par défaut
     nbPas = 0;
 }
 
 // Constructeur par paramètre
 Agent::Agent(int depart) {
-    posActuelle = depart;
+    posActuelle = depart; // agent placé au départ du maze
     nbPas = 0;
 }
 
@@ -61,8 +61,7 @@ void Agent::deplacer(const Maze& maze) {
         if (maze.estMur(posSuivante) == false) {
             posActuelle = posSuivante;
         }
-        //cout<<"🛸"<<" ";
-        nbPas++;
+        nbPas++; // Accumulation des pas 
     }
 
 }

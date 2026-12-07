@@ -11,13 +11,18 @@ class Agent {
 		int nbPas;
 
 	public:
+		// Constructeur par défaut
 		Agent();
+
+		// Constructeur par paramètres
 		Agent(int depart);
 
 		//Section Get()
 		int getPosActuelle() const;
 		int getNbPas() const;
+		//
 
+		// Méthode
 		void deplacer(const Maze& maze);
 
 };

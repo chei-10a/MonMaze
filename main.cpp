@@ -17,8 +17,8 @@ int main() {
 
         // Création du maze
         Maze maze("source.txt");
-        const int limiteAnim= 5000;
-        int const limitePas = 40000;
+        const int limiteAnim= 3000; // limite de pas pour l'animation pour ne pas la faire durer
+        int const limitePas = 40000; // limite de pas choisie pour les tests (but est de voir le nombre d'échecs)
         
         // Initialisation statistiques
         long long sommePas = 0;
@@ -28,32 +28,31 @@ int main() {
 
         // Choix du nombre de tests
         int nbTest; 
-        cout << "Combien de tests voulez-vous faire: "; // Type a number and press enter
-        cin >> nbTest; // Get user input from the keyboard
-        if (nbTest < 1) {
+        cout << "Combien de tests voulez-vous faire: "; 
+        cin >> nbTest; // user input en cpp
+        if (nbTest < 1) { // vérification de la faisabilité des tests
                 cout<<"Au moins 1 test"<<endl;
                 return 1;
         }
         cout<<endl;
-        cout<<"Ceci est une démonstration et ne compte pas dans les tests (limite à 5000 pas)"<<endl;
         //
 
 
         // Animation de l'agent et Info du maze
+        cout<<"Ceci est une démonstration et ne compte pas dans les tests (limite à 2000 pas)"<<endl;
+
         Agent agentVisuel(maze.getPosEntree());
-        cout<<"\033[2J";
+        cout<<"\033[2J"; // clear le maze 
 
         while ((agentVisuel.getPosActuelle() != maze.getPosSortie()) && (agentVisuel.getNbPas() < limiteAnim)) {
-                        cout<<"\033[H";
+                        cout<<"\033[H"; // met le curseus en haut à gauche du maze pour l'afficher
                         maze.afficher_Tab(agentVisuel.getPosActuelle());
-                        //cout << flush;
-                        this_thread::sleep_for(chrono::milliseconds(10));   // pause
+                        this_thread::sleep_for(chrono::milliseconds(10));   // pause 
 
                         agentVisuel.deplacer(maze);
         }
         cout << "\033[H";
-        maze.afficher_Tab(agentVisuel.getPosActuelle());
-
+        maze.afficher_Tab(agentVisuel.getPosActuelle()); // arrêt sur dernière position de l'agent 
         //
 
 
@@ -87,6 +86,8 @@ int main() {
         //
         
 
+        
+
         // Affichage du résumé des tests restants
         cout<<"Résumé des "<<nbTest<<" tests :"<<endl;
         cout<<endl;
@@ -95,13 +96,13 @@ int main() {
         cout<<"Nombre de Réussites :"<<nbReussite<<endl;
 
         if (nbReussite > 0) { // on ne considère que les réussites
-                long double moyennePas = (long double) sommePas / nbReussite; 
+                long double moyennePas = (long double) sommePas / nbReussite; // (long double) permet de forcer le type double sur le résultat
                 cout<<"Moyenne de Pas :"<<moyennePas<<endl;
                 cout<<"Nombre de pas maximum :"<<maxNbPas<<endl;
                 cout<<"Nombre de pas minimum :"<<minNbPas<<endl;
                 cout<<endl;
         }
         
-        cout<<"Nombre d'Échec :"<<nbEchec<<endl;
+        cout<<"Nombre d'Échecs :"<<nbEchec<<endl;
         //
 }
